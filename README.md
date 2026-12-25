@@ -1,60 +1,63 @@
-# Your Pattern · 개발 범위를 줄여 결과 경험을 검토하기
+# Your Pattern · Testing a content experience before a larger build
 
-**“사용자가 결과를 자신의 언어로 이해하고 다음 행동을 설명할 수 있어야, 개인화 콘텐츠의 가치를 검증할 수 있다.”**
+**Hypothesis: users need to understand a result in their own language and identify a useful next step before its personalized value can be assessed.**
 
-[제품 흐름 리뷰](https://your-pattern-review-oct30.dlee21.chatgpt.site) · [간단한 다국어 샘플 데모](https://danny-product-demos.dlee21.chatgpt.site/saju.html) · [샘플 코드](demo/index.html)
+[Product walkthrough · Korean](https://your-pattern-review-oct30.dlee21.chatgpt.site) · [Bilingual sample demo](https://danny-product-demos.dlee21.chatgpt.site/saju.html) · [Sample source](demo/index.html)
 
-## 1분 체험
+Your Pattern explores personalized saju content—a traditional Korean interpretation based on birth information.
 
-1. 제품 흐름 리뷰에서 랜딩과 가상 인물의 결과 구성을 확인합니다.
-2. 다국어 샘플 데모에서 ‘샘플 B’와 ‘English’를 선택하고 결과를 엽니다.
-3. 제목·본문·성찰 질문과 고정 샘플 안내를 확인합니다. ‘결과 닫기’도 가능합니다.
+## One-minute walkthrough
 
-두 공개 체험은 고정된 가상 콘텐츠입니다. 실제 출생 정보 입력·실시간 AI 생성·결제를 검증하는 데모가 아닙니다.
+1. Open the product walkthrough to review the landing page and fictional result structure.
+2. In the bilingual sample demo, choose **샘플 B (Sample B)** and **English**.
+3. Click **샘플 결과 보기 (Show sample result)** to see the title, body and reflection question. **결과 닫기** closes the result.
 
-## 내 역할과 검증 범위
+The walkthrough uses Korean. The smaller demo provides Korean and English sample results with Korean controls. Both use fixed fictional content, rather than live AI generation, birth-data processing or payments.
 
-개인 프로젝트의 제품 소유자로 방향과 리뷰 범위를 정하고, AI 개발 도구를 활용해 구현·개선했습니다. 공개용 작은 데모는 결과 표시와 언어 전환을 검토하도록 별도로 작성했습니다.
+## My role and prototype scope
 
-| 결정 | 이유 | 구현 범위 |
+As product owner, I set the direction and review scope and used AI coding tools to implement and iterate. The small public demo was created separately to review content display and language selection.
+
+| Decision | Why | Implementation scope |
 | --- | --- | --- |
-| 가상 인물 사용 | 개인정보 없이 결과 읽기 흐름 검토 | A/B 고정 샘플 |
-| 한국어·영어 구조 맞추기 | 언어가 바뀌어도 정보의 역할 유지 | 제목·본문·성찰 질문 |
-| 결과 생성 대신 고정 콘텐츠로 체험 | API 완성 이전에 화면·문구를 검토 | API·결제 제외 |
-| 샘플임을 결과에도 표시 | 개인화 결과로 오인하지 않도록 | 안내 문구 유지 |
+| Use fictional personas | Review the reading experience without personal data | Fixed samples A and B |
+| Align the Korean and English structure | Preserve the role of each section across languages | Title, body and reflection question |
+| Use fixed content before completing APIs | Review the interface and copy early | Exclude API calls and payments |
+| Label the output as a sample | Prevent confusion with a personal result | Notice remains visible with the result |
 
-## 코드에서 확인할 수 있는 것
+## What the code shows
 
-- `samples`: 인물과 언어별 데이터 구조.
-- `sampleFor`: 선택값으로 콘텐츠를 찾고, 지원하지 않는 값은 null 처리.
-- 선택 컨트롤과 버튼 이벤트: 결과 화면 갱신과 닫기.
-- `textContent`: 콘텐츠를 텍스트로 표시.
-- 파일 하나로 실행되는 HTML/CSS/JavaScript. 추가 API 키나 설치 의존성이 없습니다.
+- `samples`: content organized by persona and language.
+- `sampleFor`: looks up the selection; unsupported values return null.
+- Select controls and button events: update and close the result.
+- `textContent`: displays content as text.
+- A single HTML/CSS/JavaScript file with no API keys or installation dependencies.
 
-`demo/index.html`을 내려받아 브라우저에서 열 수 있습니다. 다른 프로젝트 링크는 공개 사이트로 연결됩니다.
+Download `demo/index.html` and open it in a browser. Cross-project navigation uses the public website.
 
-## 실제 확인한 상태와 검증
+## Completed checks and current state
 
-| 항목 | 결과·근거 |
+| Item | Evidence |
 | --- | --- |
-| 원본 구현 자료 | 비공개 저장소 README·소스 아카이브 존재 확인 |
-| 미완료 범위 | 2026-12-25 원본 README 기준 AI 생성·현지화 API 통합 대기 |
-| 샘플 데이터 로직 | 2026-12-25 두 인물 × 두 언어 4조합, 제목·본문·질문 확인 PASS. 미지원 인물 null 확인 |
-| 공개 데모 브라우저 | 2026-12-25 한국어 A와 영어 B 표시 확인 |
-| 재검증 · 2026-12-26 | 영어 B 전환 후 제목·본문·질문 확인, 결과 닫기 확인 |
-| 기존 리뷰 페이지 링크 | 2026-12-26 랜딩과 가상 결과 구성 표시 확인 |
+| Original implementation material | Private repository README and source archive confirmed |
+| Outstanding scope | Original README reviewed December 25, 2026 lists AI-generation and localization API integration as pending |
+| Sample-data logic | December 25: both personas × both languages contain title, body and question; unsupported persona returns null |
+| Browser checks | December 25: Korean A and English B results displayed |
+| Recheck · December 26 | English B title, body and question displayed; close-result interaction worked |
+| Original review-page link | December 26: landing page and fictional result structure displayed |
 
-샘플 표시가 작동한다는 근거입니다. 사주 계산 정확도·AI 생성 품질·실제 사용자 이해도에 대한 검증 결과는 아닙니다.
+These checks establish that the sample display works. They do not validate saju calculations, live AI output quality or actual user comprehension.
 
-## 다음 고객 가설 실험 · 아직 미실시
+## Proposed customer experiment · not yet run
 
-**질문:** 타깃 사용자가 결과를 읽고, 자기 말로 의미와 다음 행동을 설명할 수 있는가?
+**Question:** can a target user explain the meaning of the result and a useful next action in their own words?
 
-- 제안: 언어별 사용자에게 고정 결과를 읽게 한 뒤, 의미·기억에 남은 내용·다음 행동을 말하도록 요청합니다.
-- 첫 탐색은 언어별 5명으로 시작하고 오해한 표현과 막힌 지점을 기록합니다.
-- 제안 기준: 언어별 4명 이상이 핵심 의미를 설명하면 개인화 결과 실험으로 진행합니다. 미달이면 결과 구조와 문구부터 수정합니다.
-- 소규모 탐색 기준이며 통계적 유효성이나 전환 성과를 주장하지 않습니다.
+- Ask users in each language to read a fixed result and describe its meaning, what they remember and what they would do next.
+- Start with five participants per language; record misunderstood phrases and points of confusion.
+- Proposed decision rule: if four of five per language explain the core meaning, move to a personalized-result experiment. Otherwise, revise the structure and copy first.
 
-## 공개 범위
+These are small exploratory studies, not claims of statistical significance or conversion gains.
 
-생년월일·출생시각·실제 리포트·QA 기록·DB·API 키·비밀번호·비밀 링크·운영 소스·원본 Git 이력은 포함하지 않습니다. 사주는 전통적 해석 콘텐츠이며 과학적 예측을 입증하는 프로젝트가 아닙니다.
+## Public scope
+
+Birth information, real reports, QA records, databases, API keys, passwords, private links, operational source and original Git history are excluded. Saju is traditional interpretive content; this project does not establish scientific predictive accuracy.
