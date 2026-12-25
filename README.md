@@ -9,10 +9,10 @@ Your Pattern explores personalized saju content—a traditional Korean interpret
 ## One-minute walkthrough
 
 1. Open the product walkthrough to review the landing page and fictional result structure.
-2. In the bilingual sample demo, choose **샘플 B (Sample B)** and **English**.
-3. Click **샘플 결과 보기 (Show sample result)** to see the title, body and reflection question. **결과 닫기** closes the result.
+2. In the bilingual sample demo, choose **Sample B · Builder** and **English**.
+3. Click **Show sample result** to see the title, body and reflection question. **Close result** closes the result.
 
-The walkthrough uses Korean. The smaller demo provides Korean and English sample results with Korean controls. Both use fixed fictional content, rather than live AI generation, birth-data processing or payments.
+The original walkthrough uses Korean. The portfolio demo has English controls and opens with English selected; Korean sample results are optional. Both use fixed fictional content, rather than live AI generation, birth-data processing or payments.
 
 ## My role and prototype scope
 
@@ -61,3 +61,7 @@ These are small exploratory studies, not claims of statistical significance or c
 ## Public scope
 
 Birth information, real reports, QA records, databases, API keys, passwords, private links, operational source and original Git history are excluded. Saju is traditional interpretive content; this project does not establish scientific predictive accuracy.
+
+### English-demo check · December 26, 2026
+
+The public deployment opened with English selected. Sample A and Sample B both displayed English titles, body copy and reflection questions. Close result hid the result. No personal data or API credentials were entered.
